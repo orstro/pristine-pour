@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8" />
+  <script>
+    document.documentElement.classList.add("js");
+    try {
+      if (localStorage.getItem("pp-motion") === "off") {
+        document.documentElement.classList.add("motion-off");
+      } else {
+        document.documentElement.classList.add("motion-on");
+      }
+    } catch (e) {
+      document.documentElement.classList.add("motion-on");
+    }
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pristine Pour — Specialty Coffee Roasters · Prishtinë</title>
+  <meta name="description" content="Pristine Pour — kafe specialiteti e pjekur me dorë në zemër të Prishtinës. Kokrra single-origin, përgatitje në shtëpi dhe një kafene e ngrohtë në Icon Tower." />
+
+  <meta property="og:title" content="Pristine Pour — Specialty Coffee Roasters" />
+  <meta property="og:description" content="Kafe e pjekur me dorë në zemër të Prishtinës. Kokrra single-origin dhe përgatitje në shtëpi." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='16' rx='10' ry='13' fill='%23a26435' transform='rotate(28 16 16)'/%3E%3Cpath d='M16 5c-5.5 5.5-5.5 16.5 0 22' stroke='%23fff' stroke-width='2.2' fill='none'/%3E%3C/svg%3E" />
+</head>
+<body>
+
+  <!-- ============ AMBIENT SCROLL FILM (Blender render) ============ -->
+  <div class="bgfilm" id="bgFilm" aria-hidden="true">
+    <canvas id="bgFilmCanvas" width="960" height="540"></canvas>
+  </div>
+
+  <!-- ============ AMBIENT BEANS / SPLASHES ============ -->
+  <div class="ambient-fx" id="ambientFx" aria-hidden="true">
+    <canvas id="ambientFxCanvas"></canvas>
+  </div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="#top" class="brand" aria-label="Pristine Pour — ballina">
+        <svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true">
+          <ellipse cx="12" cy="12" rx="7" ry="9.5" fill="currentColor" transform="rotate(25 12 12)"/>
+          <path d="M12 3.5c-3.4 4.2-3.4 12.8 0 17" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+        <span class="brand__text">Pristine Pour</span>
+      </a>
+
+      <nav class="nav__links" id="navLinks" aria-label="Navigimi kryesor">
+        <a href="#galeria">Galeria</a>
+        <a href="#vizito">Vizito</a>
+        <a href="#vizito" class="nav__cta">Na shkruaj</a>
+      </nav>
+
+      <div class="nav__actions">
+        <button class="motion-toggle" id="motionToggle" aria-pressed="true" aria-label="Ndal animacionet" title="Ndal ose aktivizo animacionet">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z" fill="currentColor"/></svg>
+        </button>
+        <button class="burger" id="burger" aria-label="Hap menynë" aria-expanded="false" aria-controls="navLinks">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top">
+      <div class="hero__copy">
+        <span class="eyebrow reveal">Prishtinë · Icon Tower</span>
+        <h1 class="hero__title reveal">Kafe e pjekur<br />me dorë.</h1>
+        <p class="hero__lead reveal">
+          Nga kokrra single-origin te filxhani yt. Pjekim në tufa të vogla çdo javë,
+          që çdo gotë të jetë e freskët, e pastër dhe plot karakter.
+        </p>
+        <div class="hero__cta reveal">
+          <a href="#galeria" class="btn btn--dark">Shiko galerinë</a>
+          <a href="#vizito" class="link-cta">
+            Vizito kafenenë
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+        <div class="hero__rating reveal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9L6.7 19.5l1.1-6L3.4 9.3l6-.8L12 3Z" fill="currentColor"/></svg>
+          <strong>4.7</strong>
+          <span>164 vlerësime në Google</span>
+        </div>
+      </div>
+
+      <figure class="hero__media reveal" data-scroll-film="assets/film" data-scroll-frames="36" data-scroll-start="0.00" data-scroll-end="0.78">
+        <canvas class="scroll-canvas" aria-hidden="true"></canvas>
+        <img class="scroll-fallback" src="assets/3d-hero.jpg" alt="Filxhan kafeje Pristine Pour në studio — render 3D" width="2400" height="1350" fetchpriority="high" decoding="async" />
+      </figure>
+    </section>
+
+    <!-- ============ STATEMENT ============ -->
+    <section class="statement">
+      <div class="container">
+        <p class="statement__text reveal">Kafe që shijon <span>vërtet</span> mirë — pa rrugë të gjata, pa kompromis.</p>
+        <p class="statement__sub reveal">
+          Pristine Pour lindi nga një obsesion i thjeshtë. Zgjedhim kokrra nga ferma të
+          vogla, i pjekim me kujdes në Icon Tower dhe i sjellim direkt në filxhan.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ STORY / CRAFT ============ -->
+    <section class="section story">
+      <div class="container story__grid">
+        <figure class="story__media reveal">
+          <img src="assets/barista-drawing.svg" alt="Ilustrim kafeje Pristine Pour" width="960" height="1080" loading="lazy" decoding="async" />
+        </figure>
+        <div class="story__content reveal">
+          <span class="eyebrow">Rituali ynë</span>
+          <h2 class="section__title">Çdo filxhan ka një histori.</h2>
+          <p class="story__text">Nga përzgjedhja e kokrrës te pjekja e kontrolluar, çdo hap bëhet me qëllim. Nuk ndjekim sasinë — ndjekim shijen.</p>
+          <div class="story__points">
+            <div class="story__point">
+              <span class="story__point-mark"></span>
+              <div>
+                <strong>Pjekje në tufa të vogla</strong>
+                <p>Freski maksimale dhe profil i pastër shije në çdo lot.</p>
+              </div>
+            </div>
+            <div class="story__point">
+              <span class="story__point-mark"></span>
+              <div>
+                <strong>Origjinë me identitet</strong>
+                <p>Kokrra të zgjedhura që flasin vetë për vendin nga vijnë.</p>
+              </div>
+            </div>
+            <div class="story__point">
+              <span class="story__point-mark"></span>
+              <div>
+                <strong>Përgatitur me kujdes</strong>
+                <p>Çdo filxhan në kafene shërbehet siç duhet — me kohë e vëmendje.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STATS ============ -->
+    <section class="stats">
+      <div class="container stats__grid">
+        <div class="stat reveal"><strong data-count="100" data-suffix="%">100%</strong><span>Arabica</span></div>
+        <div class="stat reveal"><strong data-count="14" data-suffix=" ditë">14 ditë</strong><span>pas pjekjes</span></div>
+        <div class="stat reveal"><strong data-count="3">3</strong><span>origjina aktive</span></div>
+      </div>
+    </section>
+
+
+    <!-- ============ GALERIA ============ -->
+    <section class="section section--soft" id="galeria">
+      <div class="section__head reveal">
+        <span class="eyebrow">Galeria</span>
+        <h2 class="section__title">Atmosfera Pristine.</h2>
+      </div>
+
+        <div class="gallery gallery--real">
+          <figure class="gallery__item reveal">
+            <img src="pristine-pour-g2-w1200.jpg" alt="Pristine Pour — moment në kafene" width="1200" height="1200" loading="lazy" decoding="async" />
+          </figure>
+          <figure class="gallery__item reveal">
+            <img src="pristine-pour-g4-w1200.jpg" alt="Pristine Pour — detaj kafeje" width="1200" height="1200" loading="lazy" decoding="async" />
+          </figure>
+        </div>
+    </section>
+
+        <!-- ============ VIZITO ============ -->
+    <section class="section visit-section" id="vizito">
+      <div class="container">
+        <div class="visit">
+          <div class="visit__info reveal">
+            <span class="eyebrow">Vizito</span>
+            <h2 class="section__title">Një filxhan larg teje.</h2>
+            <p class="visit__lead">Të presim në zemër të Prishtinës — për një espresso të shpejtë ose një moment të qetë.</p>
+
+            <div class="visit__card">
+              <dl class="visit__list">
+                <div class="visit__row">
+                  <dt>Adresa</dt>
+                  <dd>Icon Tower, Prishtinë 10000</dd>
+                </div>
+                <div class="visit__row">
+                  <dt>Orari</dt>
+                  <dd>Hën – Pre <span class="visit__time">07:30 – 20:00</span><br />Shtunë <span class="visit__time">08:00 – 20:00</span><br />Diel <span class="visit__time">09:00 – 18:00</span></dd>
+                </div>
+                <div class="visit__row">
+                  <dt>Telefoni</dt>
+                  <dd><a href="tel:+38349525338">+383 49 525 338</a></dd>
+                </div>
+                <div class="visit__row">
+                  <dt>Instagram</dt>
+                  <dd><a href="https://www.instagram.com/pristinepour" target="_blank" rel="noopener">@pristinepour</a></dd>
+                </div>
+              </dl>
+
+              <div class="visit__cta">
+                <a class="btn btn--dark" href="https://wa.me/38349525338" target="_blank" rel="noopener">Shkruaj në WhatsApp</a>
+                <a class="btn btn--light" href="https://www.google.com/maps?q=Icon%20Tower%20Prishtina" target="_blank" rel="noopener">Merr drejtimet</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="visit__map reveal">
+            <div class="visit__map-badge">
+              <span class="visit__map-dot"></span>
+              Icon Tower
+            </div>
+            <iframe
+              title="Harta — Icon Tower, Prishtinë"
+              src="https://www.google.com/maps?q=Icon%20Tower%20Prishtina&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+</main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a href="#top" class="brand">
+            <svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true">
+              <ellipse cx="12" cy="12" rx="7" ry="9.5" fill="currentColor" transform="rotate(25 12 12)"/>
+              <path d="M12 3.5c-3.4 4.2-3.4 12.8 0 17" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+            <span class="brand__text">Pristine Pour</span>
+          </a>
+          <p>Specialty coffee roasters në zemër të Prishtinës. Pjekur me dorë, dërguar të freskët.</p>
+        </div>
+
+        <div class="footer__col">
+          <h4>Eksploro</h4>
+          <a href="#galeria">Galeria</a>
+          <a href="#vizito">Vizito</a>
+        </div>
+
+        <div class="footer__col">
+          <h4>Kontakt</h4>
+          <span>Icon Tower, Prishtinë 10000</span>
+          <a href="tel:+38349525338">+383 49 525 338</a>
+          <a href="https://www.instagram.com/pristinepour" target="_blank" rel="noopener">Instagram</a>
+        </div>
+
+        <div class="footer__col">
+          <h4>Orari</h4>
+          <span>Hën – Pre · 07:30 – 20:00</span>
+          <span>Shtunë · 08:00 – 20:00</span>
+          <span>Diel · 09:00 – 18:00</span>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <span>© <span id="year"></span> Pristine Pour. Të gjitha të drejtat e rezervuara.</span>
+        <span class="footer__demo">Koncept demo · <a href="#top">dizajn &amp; zhvillim</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
