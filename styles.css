@@ -1088,12 +1088,20 @@ html.motion-on .hero__media img { animation: heroZoom 1.8s var(--ease) both; }
 
 @media (max-width: 520px) {
   :root { --pad: 20px; }
+  .hero { padding-top: 28px; }
+  .hero__rating { font-size: 12px; flex-wrap: wrap; gap: 6px; }
   .hero__cta { flex-direction: column; gap: 12px; align-items: stretch; }
-  .hero__cta .btn { width: 100%; }
-  .hero__cta .link-cta { justify-content: center; }
-  .hero__media { border-radius: 0; min-height: 64svh; height: 72svh; }
-  .section__title { font-size: clamp(1.9rem, 8.5vw, 2.8rem); }
-  .story__media { aspect-ratio: 4 / 4.8; border-radius: 20px; }
+  .hero__cta .btn { width: 100%; min-height: 48px; }
+  .hero__cta .link-cta { justify-content: center; min-height: 44px; }
+  .hero__media { border-radius: 0; min-height: 58svh; height: 66svh; }
+  .section__title { font-size: clamp(1.85rem, 8.5vw, 2.6rem); }
+  .section__sub { font-size: 0.96rem; }
+  .story__media { aspect-ratio: 4 / 4.6; border-radius: 20px; }
+  .story__point-mark { margin-top: 7px; }
+  .stat { text-align: left; display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+  .stat strong { font-size: 2rem; }
+  .stat span { font-size: 0.8rem; }
+  .visit__lead { font-size: 0.96rem; }
   .visit__cta { flex-direction: column; }
   .visit__cta .btn { width: 100%; }
   .footer__bottom { flex-direction: column; align-items: flex-start; }
@@ -1104,6 +1112,7 @@ html.motion-on .hero__media img { animation: heroZoom 1.8s var(--ease) both; }
 
   .gallery { grid-template-columns: 1fr; grid-auto-rows: 200px; }
   .gallery__item--big { grid-column: span 1; }
+  .gallery--real { grid-auto-rows: 82vw; gap: 10px; padding: 0 20px; }
 
   .visit__row { grid-template-columns: 1fr; gap: 6px; }
   .visit__card { padding: 22px; }
